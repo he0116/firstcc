@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd E:\\\\firstCC\\\\pomodoro; python pomodoro.py 2>&1; Write-Host \"Exit code: $LASTEXITCODE\")",
+      "PowerShell(Start-Process python -ArgumentList \"E:\\\\firstCC\\\\pomodoro.py\" -WindowStyle Normal)",
+      "PowerShell(winget install *)",
+      "PowerShell(git config *)",
+      "PowerShell($gitPath = \\(Get-ChildItem -Path \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\" -ErrorAction SilentlyContinue\\).FullName; if \\(-not $gitPath\\) { $gitPath = \\(Get-ChildItem -Path \"C:\\\\Program Files \\(x86\\)\\\\Git\\\\bin\\\\git.exe\" -ErrorAction SilentlyContinue\\).FullName }; Write-Host \"Found: $gitPath\"; & $gitPath config --global user.name \"HE0116\"; & $gitPath config --global user.email \"3391757332@qq.com\"; Write-Host \"User: $\\(& $gitPath config --global user.name\\)\"; Write-Host \"Email: $\\(& $gitPath config --global user.email\\)\")",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; & $git config --global credential.helper manager; Write-Host \"Credential helper set to manager\"; Write-Host \"\"; Write-Host \"--- Current Git config ---\"; & $git config --global --list)",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; Set-Location \"E:\\\\firstCC\"; & $git init; Write-Host \"Git repo initialized\")",
+      "PowerShell($git = \"C:\\\\Program Files\\\\Git\\\\bin\\\\git.exe\"; Set-Location \"E:\\\\firstCC\"; & $git add .; & $git status)"
+    ]
+  }
+}
